@@ -1,0 +1,526 @@
+/* =========================================================
+   UN COLEGIO, MUCHAS VOCES
+   Estilos complementarios a Tailwind CSS
+   - Tipografía base y ajustes finos de lectura
+   - Fondo y microanimaciones del hero
+   - Acordeón del programa
+   - Modal de candidaturas
+   - Estados de validación del formulario
+   - Accesibilidad y movimiento reducido
+   ========================================================= */
+
+/* -----------------------------
+   Base
+----------------------------- */
+:root {
+  --azul: #1f5a9c;
+  --azul-oscuro: #143f6e;
+  --azul-profundo: #0b2a4a;
+  --celeste: #80c4f3;
+  --blanco: #ffffff;
+  --tinta-suave: #475569;
+  --header-height: 4.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* El atributo hidden debe prevalecer sobre utilidades como "flex". */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--celeste);
+  color: var(--azul-profundo);
+}
+
+/* Enlace de salto para navegación con teclado */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  border-radius: 9999px;
+  background: var(--azul-profundo);
+  padding: 0.8rem 1.25rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+/* La navegación usa scroll-padding-top para compensar la navbar fija. */
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 5rem;
+  }
+}
+
+/* -----------------------------
+   Navbar
+----------------------------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.site-header.is-scrolled,
+.site-header.menu-open {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom-color: rgba(31, 90, 156, 0.12);
+  box-shadow: 0 16px 45px -35px rgba(11, 42, 74, 0.5);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0.18rem;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--celeste);
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 1.35rem;
+}
+
+.nav-link.is-active {
+  color: var(--azul);
+}
+
+.nav-link--contact {
+  border: 1px solid rgba(31, 90, 156, 0.16);
+  background: rgba(242, 249, 255, 0.8);
+}
+
+.nav-link--contact::after {
+  display: none;
+}
+
+.nav-link--contact:hover {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+
+/* Botón hamburguesa */
+.menu-bars {
+  display: flex;
+  width: 1.2rem;
+  flex-direction: column;
+  gap: 0.26rem;
+}
+
+.menu-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  transform-origin: center;
+}
+
+.menu-toggle.is-open .menu-bars span:nth-child(1) {
+  transform: translateY(0.4rem) rotate(45deg);
+}
+
+.menu-toggle.is-open .menu-bars span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-toggle.is-open .menu-bars span:nth-child(3) {
+  transform: translateY(-0.4rem) rotate(-45deg);
+}
+
+/* Menú móvil con transición de altura */
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    visibility 0.35s ease;
+}
+
+.mobile-menu > nav {
+  min-height: 0;
+}
+
+.site-header.menu-open .mobile-menu {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* -----------------------------
+   Hero
+----------------------------- */
+.hero__background {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(128, 196, 243, 0.26), transparent 34%),
+    linear-gradient(135deg, #f8fcff 0%, #ffffff 47%, #eaf6ff 100%);
+}
+
+.hero__grid {
+  background-image:
+    linear-gradient(rgba(31, 90, 156, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 90, 156, 0.055) 1px, transparent 1px);
+  background-size: 3.25rem 3.25rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+}
+
+.hero__copy {
+  animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__visual {
+  animation: rise-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Encabezados de sección */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--azul);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  flex: none;
+  background: var(--celeste);
+}
+
+.section-kicker--light {
+  color: var(--celeste);
+}
+
+/* -----------------------------
+   Acordeón del programa
+----------------------------- */
+.program-number {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(31, 90, 156, 0.12);
+  border-radius: 9999px;
+  background: #f2f9ff;
+  color: var(--azul);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.program-item.is-open {
+  border-color: rgba(31, 90, 156, 0.22);
+  box-shadow: 0 22px 50px -38px rgba(11, 42, 74, 0.55);
+}
+
+.program-item.is-open .program-number {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: #fff;
+}
+
+.program-icon {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.program-icon svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.program-item.is-open .program-icon {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: #fff;
+}
+
+.program-item.is-open .program-icon svg {
+  transform: rotate(45deg);
+}
+
+/* Contenido plegable con altura animada */
+.program-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.4s ease;
+}
+
+.program-panel > div {
+  overflow: hidden;
+}
+
+.program-item.is-open .program-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.program-bullet {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.program-bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 9999px;
+  background: var(--celeste);
+}
+
+.program-item--route .program-bullet::before {
+  background: var(--celeste);
+}
+
+@media (min-width: 640px) {
+  .program-bullet {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+}
+
+/* -----------------------------
+   Candidaturas
+----------------------------- */
+.candidate-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Aparición progresiva al hacer scroll */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* -----------------------------
+   Modal de candidaturas
+----------------------------- */
+.candidate-modal {
+  display: none;
+}
+
+.candidate-modal.is-open {
+  display: flex;
+}
+
+.candidate-modal__backdrop {
+  animation: backdrop-in 0.25s ease both;
+}
+
+.candidate-modal__panel {
+  overscroll-behavior: contain;
+  animation: modal-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* -----------------------------
+   Formulario
+----------------------------- */
+.form-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.95rem;
+  background: rgba(248, 250, 252, 0.7);
+  padding: 0.9rem 1rem;
+  color: var(--azul-profundo);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+.form-input:hover {
+  border-color: rgba(31, 90, 156, 0.28);
+}
+
+.form-input:focus {
+  border-color: var(--azul);
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(31, 90, 156, 0.1);
+}
+
+.form-input.is-invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.form-input.is-invalid:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.09);
+}
+
+.field-error {
+  display: none;
+  margin-top: 0.45rem;
+  color: #dc2626;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+#form-status:focus {
+  outline: none;
+}
+
+/* Patrón de puntos del bloque de contacto */
+.contact-grid {
+  background-image: radial-gradient(rgba(128, 196, 243, 0.22) 0.8px, transparent 0.8px);
+  background-size: 1.35rem 1.35rem;
+  -webkit-mask-image: linear-gradient(to bottom right, #000, transparent 72%);
+  mask-image: linear-gradient(to bottom right, #000, transparent 72%);
+}
+
+/* -----------------------------
+   Accesibilidad y rendimiento
+----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Evita que el foco quede oculto detrás de la navbar */
+:focus-visible {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+/* En pantallas muy pequeñas reduce el aire de la tarjeta del hero */
+@media (max-width: 380px) {
+  .hero__visual {
+    padding-bottom: 0.75rem;
+  }
+}

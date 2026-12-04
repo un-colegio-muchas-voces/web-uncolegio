@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un Colegio, Muchas Voces: una lista de periodistas comprometidos con la libertad de prensa, el trabajo digno y un Colegio cercano, plural y presente en todo Chile.">
+  <meta name="theme-color" content="#1f5a9c">
+
+  <title>Un Colegio, Muchas Voces | Campaña al Colegio de Periodistas de Chile</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/optimized/favicon.png">
+
+  <!-- Tailwind CSS · CDN oficial -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Personalización de la paleta y la tipografía de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            azul: {
+              DEFAULT: '#1f5a9c',
+              dark: '#143f6e',
+              deep: '#0b2a4a',
+              light: '#80c4f3',
+              mist: '#f2f9ff'
+            }
+          },
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', '"Segoe UI"', 'sans-serif'],
+            display: ['"Helvetica Neue"', 'Helvetica', 'Arial', '"Segoe UI"', 'sans-serif']
+          },
+          boxShadow: {
+            'card': '0 24px 60px -32px rgba(11, 42, 74, 0.32)',
+            'card-hover': '0 32px 70px -30px rgba(11, 42, 74, 0.45)',
+            'float': '0 30px 80px -34px rgba(11, 42, 74, 0.55)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Estilos propios: animaciones, acordeón, modal y formulario -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Marca la disponibilidad de JavaScript antes de pintar la página -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="bg-white font-sans text-azul-deep antialiased">
+  <!-- Accesibilidad: permite saltar directamente al contenido principal -->
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Sprite de iconos reutilizables -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7M7 7h10v10"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m20 6-11 11-5-5"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11H5a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3h1M20 11h-4a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3h1M9 11c0 4-1.5 6.5-5 8M20 11c0 4-1.5 6.5-5 8"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+  </svg>
+
+  <!-- =====================================================
+       BLOQUE 1 · NAVBAR
+  ====================================================== -->
+  <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50 border-b border-azul/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
+
+        <!-- Marca -->
+        <a href="#inicio" class="group flex min-w-0 items-center gap-2.5" aria-label="Un Colegio, Muchas Voces — Ir al inicio">
+          <img
+            src="img/optimized/logo-mark.webp"
+            alt=""
+            width="480"
+            height="204"
+            class="h-8 w-auto transition-transform duration-300 group-hover:scale-[1.04] sm:h-9"
+          >
+          <span class="min-w-0 leading-[1.05]">
+            <span class="block truncate text-[0.72rem] font-bold tracking-[-0.01em] text-azul sm:text-sm">Un colegio,</span>
+            <span class="block truncate text-[0.72rem] font-bold tracking-[-0.01em] text-azul sm:text-sm">muchas voces</span>
+          </span>
+        </a>
+
+        <!-- Navegación de escritorio -->
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
+          <a href="#programa" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-azul-dark/75 transition-colors duration-200 hover:text-azul focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/15" data-section="programa">Programa</a>
+          <a href="#candidatos" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-azul-dark/75 transition-colors duration-200 hover:text-azul focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/15" data-section="candidatos">Candidaturas</a>
+          <a href="#contacto" class="nav-link nav-link--contact ml-2 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-azul transition-all duration-300 hover:-translate-y-0.5 hover:bg-azul hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/20" data-section="contacto">
+            Contacto
+            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </nav>
+
+        <!-- Botón de menú móvil -->
+        <button
+          id="menu-toggle"
+          type="button"
+          class="menu-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-white/80 text-azul transition-colors duration-200 hover:bg-azul-mist focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/20 md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Navegación móvil desplegable -->
+      <div id="mobile-menu" class="mobile-menu md:hidden">
+        <nav class="mb-3 mt-1 overflow-hidden rounded-2xl border border-azul/10 bg-white p-2 shadow-card" aria-label="Navegación móvil">
+          <a href="#programa" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold text-azul-dark transition-colors hover:bg-azul-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul/20">
+            Programa
+            <span class="text-[0.65rem] font-bold tracking-[0.18em] text-azul/45">01</span>
+          </a>
+          <a href="#candidatos" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold text-azul-dark transition-colors hover:bg-azul-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul/20">
+            Candidaturas
+            <span class="text-[0.65rem] font-bold tracking-[0.18em] text-azul/45">02</span>
+          </a>
+          <a href="#contacto" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold text-azul-dark transition-colors hover:bg-azul-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul/20">
+            Contacto
+            <span class="text-[0.65rem] font-bold tracking-[0.18em] text-azul/45">03</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- =====================================================
+         BLOQUE 1 · HERO
+    ====================================================== -->
+    <section id="inicio" class="hero relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-36 lg:pb-28 lg:pt-40" aria-labelledby="hero-title">
+      <!-- Fondo decorativo -->
+      <div class="hero__background pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="hero__grid absolute inset-0"></div>
+        <div class="absolute -left-24 top-20 h-72 w-72 rounded-full bg-azul-light/25 blur-3xl"></div>
+        <div class="absolute -right-20 top-1/3 h-[28rem] w-[28rem] rounded-full bg-azul/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-white/70 blur-3xl"></div>
+      </div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+
+        <!-- Texto principal -->
+        <div class="hero__copy lg:col-span-7">
+          <p class="inline-flex items-center gap-2.5 rounded-full border border-azul/10 bg-white/80 px-3.5 py-2 text-[0.66rem] font-bold uppercase tracking-[0.18em] text-azul shadow-sm backdrop-blur">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-azul-light opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-azul"></span>
+            </span>
+            Campaña nacional <span class="hidden sm:inline">· Periodistas de Chile</span>
+          </p>
+
+          <h1 id="hero-title" class="mt-6 max-w-3xl text-balance text-[clamp(2.65rem,6.5vw,5.1rem)] font-bold leading-[0.98] tracking-[-0.055em] text-azul-deep">
+            Un Colegio que
+            <span class="text-azul">escucha, organiza</span>
+            y actúa.
+          </h1>
+
+          <p class="mt-7 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+            Defendemos la libertad de prensa, el trabajo digno y el derecho a la información.
+            <span class="mt-1 block">Una lista de periodistas para un Colegio cercano, plural y presente en todo Chile.</span>
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#candidatos" class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-azul px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_35px_-14px_rgba(31,90,156,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-azul-dark hover:shadow-[0_20px_40px_-14px_rgba(31,90,156,0.65)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/25 active:translate-y-0">
+              Ver candidatos
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+            <a href="#programa" class="group inline-flex items-center justify-center gap-2.5 rounded-full border border-azul/15 bg-white/70 px-6 py-3.5 text-sm font-semibold text-azul backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-azul/30 hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/15">
+              Conocer el programa
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+          </div>
+
+          <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
+            <span class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-azul-light" aria-hidden="true"></span>
+              11 candidaturas
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-azul-light" aria-hidden="true"></span>
+              Presidencia + consejerías
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-azul-light" aria-hidden="true"></span>
+              Todo Chile
+            </span>
+          </div>
+        </div>
+
+        <!-- Tarjeta visual del hero -->
+        <div class="hero__visual relative mx-auto w-full max-w-[29rem] lg:col-span-5">
+          <div class="absolute -inset-5 -z-10 rounded-[2.8rem] bg-gradient-to-br from-azul-light/50 via-white/30 to-azul/15 blur-2xl" aria-hidden="true"></div>
+
+          <div class="relative overflow-hidden rounded-[2rem] border border-white/90 bg-white/90 p-6 shadow-float backdrop-blur-xl sm:p-8">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-azul/80">Campaña nacional</span>
+              <span class="inline-flex h-3 w-3 rounded-full bg-azul-light ring-4 ring-azul-light/20" aria-hidden="true"></span>
+            </div>
+
+            <div class="mt-9 rounded-[1.4rem] bg-azul-mist/80 px-5 py-7 sm:px-7">
+              <img
+                src="img/optimized/logo-trim.webp"
+                alt="Un colegio, muchas voces"
+                width="900"
+                height="507"
+                class="mx-auto w-full max-w-[19rem]"
+              >
+            </div>
+
+            <div class="mt-7 border-t border-azul/10 pt-6">
+              <svg class="h-8 w-8 text-azul-light" aria-hidden="true"><use href="#icon-quote"></use></svg>
+              <p class="mt-2 text-xl font-bold leading-snug tracking-[-0.03em] text-azul-deep sm:text-2xl">
+                Defender nuestro trabajo es defender la democracia.
+              </p>
+              <p class="mt-3 text-sm leading-6 text-slate-500">
+                Una conducción cercana, transparente y comprometida con el periodismo y sus territorios.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="rounded-full bg-azul-mist px-3 py-1.5 text-[0.65rem] font-semibold text-azul">Libertad de prensa</span>
+              <span class="rounded-full bg-azul-mist px-3 py-1.5 text-[0.65rem] font-semibold text-azul">Trabajo digno</span>
+              <span class="rounded-full bg-azul-mist px-3 py-1.5 text-[0.65rem] font-semibold text-azul">Pluralismo</span>
+            </div>
+          </div>
+
+          <div class="absolute -right-2 -top-4 rounded-2xl bg-azul px-4 py-3 text-white shadow-xl sm:-right-5" aria-hidden="true">
+            <span class="block text-xl font-bold leading-none">11</span>
+            <span class="mt-1 block text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/75">voces</span>
+          </div>
+
+          <div class="absolute -bottom-4 -left-2 inline-flex items-center gap-2 rounded-full border border-azul/10 bg-white px-4 py-2.5 text-[0.68rem] font-semibold text-azul shadow-lg sm:-left-5" aria-hidden="true">
+            <svg class="h-4 w-4 text-azul-light" aria-hidden="true"><use href="#icon-pin"></use></svg>
+            Presencia en todo Chile
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda de prioridades -->
+    <div class="relative z-10 border-y border-azul/10 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2.5 px-4 py-4 sm:justify-between sm:px-6 lg:px-8" aria-label="Prioridades de la campaña">
+        <span class="hidden text-[0.62rem] font-bold uppercase tracking-[0.2em] text-azul/45 sm:block">Nuestros ejes</span>
+        <span class="inline-flex items-center gap-2 text-[0.7rem] font-semibold text-azul-dark/75">
+          <svg class="h-3.5 w-3.5 text-azul" aria-hidden="true"><use href="#icon-check"></use></svg>
+          Libertad de prensa
+        </span>
+        <span class="inline-flex items-center gap-2 text-[0.7rem] font-semibold text-azul-dark/75">
+          <svg class="h-3.5 w-3.5 text-azul" aria-hidden="true"><use href="#icon-check"></use></svg>
+          Trabajo digno
+        </span>
+        <span class="inline-flex items-center gap-2 text-[0.7rem] font-semibold text-azul-dark/75">
+          <svg class="h-3.5 w-3.5 text-azul" aria-hidden="true"><use href="#icon-check"></use></svg>
+          Ética y transparencia
+        </span>
+        <span class="inline-flex items-center gap-2 text-[0.7rem] font-semibold text-azul-dark/75">
+          <svg class="h-3.5 w-3.5 text-azul" aria-hidden="true"><use href="#icon-check"></use></svg>
+          Pluralismo
+        </span>
+        <span class="inline-flex items-center gap-2 text-[0.7rem] font-semibold text-azul-dark/75">
+          <svg class="h-3.5 w-3.5 text-azul" aria-hidden="true"><use href="#icon-check"></use></svg>
+          Territorios
+        </span>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         BLOQUE 2 · PROGRAMA
+    ====================================================== -->
+    <section id="programa" class="section-anchor relative overflow-hidden bg-[#f7fbff] py-20 sm:py-24 lg:py-28" aria-labelledby="programa-title">
+      <div class="pointer-events-none absolute right-0 top-0 h-80 w-80 translate-x-1/3 -translate-y-1/3 rounded-full bg-azul-light/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        <!-- Introducción del programa -->
+        <div class="reveal lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+          <p class="section-kicker">Nuestro programa</p>
+          <h2 id="programa-title" class="mt-4 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.045em] text-azul-deep sm:text-4xl lg:text-[2.75rem]">
+            Compromisos claros para transformar el Colegio.
+          </h2>
+          <p class="mt-5 max-w-md text-[0.95rem] leading-7 text-slate-600">
+            Diez ejes de trabajo y una hoja de ruta para un Colegio que defiende, acompaña y actúa. Abre cada apartado para revisar las acciones concretas que impulsaremos.
+          </p>
+
+          <div class="mt-8 rounded-[1.75rem] border border-azul/10 bg-white p-6 shadow-card">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <p class="text-4xl font-bold leading-none tracking-[-0.05em] text-azul">10</p>
+                <p class="mt-2 text-sm font-semibold text-azul-dark">ejes programáticos</p>
+              </div>
+              <span class="rounded-full bg-azul-mist px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.13em] text-azul">+ 1 hoja de ruta</span>
+            </div>
+
+            <div class="my-5 h-px bg-slate-100"></div>
+
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-azul-light" aria-hidden="true"><use href="#icon-check"></use></svg>
+                Primeros 100 días: prioridades y diagnóstico.
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-azul-light" aria-hidden="true"><use href="#icon-check"></use></svg>
+                Responsables e indicadores para cada línea.
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-azul-light" aria-hidden="true"><use href="#icon-check"></use></svg>
+                Balance de compromisos al XXI Congreso Nacional.
+              </li>
+            </ul>
+          </div>
+
+          <p class="mt-5 flex items-center gap-2 text-xs font-semibold text-azul">
+            <svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            Selecciona un eje para desplegar su contenido.
+          </p>
+        </div>
+
+        <!-- Acordeones del programa -->
+        <div class="reveal space-y-3 lg:col-span-8" data-accordion-group>
+
+          <!-- Eje 01 -->
+          <article class="program-item is-open overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="true" aria-controls="programa-panel-1" id="programa-trigger-1">
+                <span class="program-number" aria-hidden="true">01</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Un Colegio que defienda y acompañe</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-1" role="region" aria-labelledby="programa-trigger-1" aria-hidden="false">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    Defender la libertad de expresión, la libertad de prensa y el derecho a la información será una tarea permanente de nuestra conducción.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Promover la discusión del proyecto de ley de protección a periodistas, que reconoce los riesgos del ejercicio periodístico y establece obligaciones estatales de protección.</li>
+                    <li class="program-bullet">Impulsar durante 2027 la implementación piloto del protocolo de protección en regiones.</li>
+                    <li class="program-bullet">Desarrollar acciones de protección y acompañamiento a periodistas que enfrentan vulneraciones de sus derechos.</li>
+                    <li class="program-bullet">Defender la independencia profesional de las y los periodistas.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 02 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-2" id="programa-trigger-2">
+                <span class="program-number" aria-hidden="true">02</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Trabajo digno para ejercer un periodismo independiente</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-2" role="region" aria-labelledby="programa-trigger-2" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    La precariedad laboral debilita la autonomía profesional. Pondremos la defensa del trabajo en el centro de la agenda gremial: contratación, remuneraciones, seguridad y desarrollo profesional.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Acordar una agenda con sindicatos y asociaciones contra la informalidad, la sobrecarga, los despidos injustificados y otras vulneraciones laborales.</li>
+                    <li class="program-bullet">Desarrollar formación práctica sobre contratos, honorarios, derechos laborales, organización sindical y prevención de riesgos psicosociales.</li>
+                    <li class="program-bullet">Promover estándares de prácticas profesionales con supervisión, condiciones claras, protección frente al acoso y reconocimiento del trabajo realizado.</li>
+                    <li class="program-bullet">Impulsar la revisión de las condiciones de contratación y del ejercicio de funciones comunicacionales en el Estado.</li>
+                    <li class="program-bullet">Incorporar las necesidades de periodistas independientes y de quienes trabajan por proyectos en los servicios y acciones del Colegio.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 03 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-3" id="programa-trigger-3">
+                <span class="program-number" aria-hidden="true">03</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Ética, credibilidad y responsabilidad pública</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-3" role="region" aria-labelledby="programa-trigger-3" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    La confianza en el periodismo exige rigor, independencia y responsabilidad. Fortaleceremos la función ética del Colegio con herramientas actualizadas, procedimientos claros y formación continua.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Fortalecer el Tribunal Nacional de Ética y Disciplina y los tribunales regionales, respetando su autonomía, con procedimientos accesibles, oportunos y ajustados al debido proceso.</li>
+                    <li class="program-bullet">Actualizar las orientaciones éticas frente a la inteligencia artificial, los contenidos patrocinados, los conflictos de interés y la manipulación informativa.</li>
+                    <li class="program-bullet">Incorporar transversalmente las perspectivas de derechos humanos, género e interculturalidad.</li>
+                    <li class="program-bullet">Impulsar el debate y las iniciativas para recuperar herramientas de tuición ética, respetando la libertad de expresión.</li>
+                    <li class="program-bullet">Difundir criterios y aprendizajes de interés profesional, resguardando la confidencialidad cuando corresponda.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 04 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-4" id="programa-trigger-4">
+                <span class="program-number" aria-hidden="true">04</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Más pluralismo y oportunidades para los medios regionales</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-4" role="region" aria-labelledby="programa-trigger-4" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    El derecho a la información exige diversidad de medios, fuentes y perspectivas. Trabajaremos para que los territorios produzcan información propia y sus voces tengan mayor presencia en la agenda nacional.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Impulsar políticas de sostenibilidad para medios regionales, locales, comunitarios e independientes, resguardando su autonomía editorial.</li>
+                    <li class="program-bullet">Promover criterios públicos, objetivos, equitativos y descentralizados para asignar fondos y publicidad estatal, y monitorear los recursos destinados a comunicaciones y pluralismo.</li>
+                    <li class="program-bullet">Articular redes entre medios, consejos regionales, universidades y organizaciones territoriales, con proyectos periodísticos que visibilicen realidades y conflictos poco representados.</li>
+                    <li class="program-bullet">Incidir en el debate sobre concentración de medios y plataformas digitales desde la defensa del derecho ciudadano a la información.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 05 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-5" id="programa-trigger-5">
+                <span class="program-number" aria-hidden="true">05</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Un Colegio participativo, descentralizado y transparente</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-5" role="region" aria-labelledby="programa-trigger-5" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    La unidad gremial se construye escuchando, compartiendo decisiones y reconociendo diferencias. Impulsaremos una conducción cercana, transparente y coordinada con los consejos regionales.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Elaborar en 2027 un diagnóstico participativo de la organización, sus capacidades y necesidades, y acordar un plan de desarrollo con objetivos, responsables, recursos e indicadores.</li>
+                    <li class="program-bullet">Fortalecer la coordinación entre la conducción nacional y los consejos regionales mediante encuentros macrozonales y modalidades de participación a distancia.</li>
+                    <li class="program-bullet">Publicar informes semestrales de gestión y rendiciones periódicas sobre el uso de recursos institucionales.</li>
+                    <li class="program-bullet">Mejorar la comunicación interna sobre acuerdos, actividades, servicios y oportunidades de participación.</li>
+                    <li class="program-bullet">Promover la incorporación de nuevas generaciones y el intercambio con periodistas de mayor trayectoria.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 06 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-6" id="programa-trigger-6">
+                <span class="program-number" aria-hidden="true">06</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Una colegiatura que acompañe toda la trayectoria profesional</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-6" role="region" aria-labelledby="programa-trigger-6" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    Pertenecer al Colegio debe significar comunidad, respaldo y oportunidades en cada etapa profesional.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Explorar alianzas para dotarnos de herramientas de protección laboral.</li>
+                    <li class="program-bullet">Renovar y evaluar periódicamente convenios y beneficios, priorizando formación, bienestar, salud mental y orientación profesional.</li>
+                    <li class="program-bullet">Avanzar hacia una identificación institucional digital y trámites más simples.</li>
+                    <li class="program-bullet">Desarrollar una campaña de incorporación y reincorporación junto con los consejos regionales.</li>
+                    <li class="program-bullet">Crear espacios de encuentro para periodistas jóvenes, de regiones y de distintos ámbitos laborales, con redes de mentoría e intercambio generacional.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 07 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-7" id="programa-trigger-7">
+                <span class="program-number" aria-hidden="true">07</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Periodismo libre de violencia, con igualdad y diversidad</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-7" role="region" aria-labelledby="programa-trigger-7" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    La dignidad profesional exige espacios seguros. Combatiremos el acoso, la discriminación y el abuso de poder en el ámbito laboral y gremial.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Fortalecer la Comisión de Género y su articulación territorial.</li>
+                    <li class="program-bullet">Promover protocolos de prevención, orientación y derivación frente a la violencia y el acoso, con garantías de confidencialidad y medidas contra las represalias.</li>
+                    <li class="program-bullet">Impulsar campañas y formación en comunicaciones no sexistas ni racistas, y trabajar con escuelas de periodismo en derechos humanos, interculturalidad y prevención de la violencia.</li>
+                    <li class="program-bullet">Promover una mayor participación de mujeres y diversidades en las estructuras gremiales y la toma de decisiones.</li>
+                    <li class="program-bullet">Incorporar las voces y experiencias de los pueblos originarios en la formación y reflexión profesional.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 08 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-8" id="programa-trigger-8">
+                <span class="program-number" aria-hidden="true">08</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Formación e inteligencia artificial al servicio del periodismo</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-8" role="region" aria-labelledby="programa-trigger-8" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    Las transformaciones tecnológicas deben ampliar nuestras capacidades sin debilitar la responsabilidad editorial ni los derechos laborales. El Colegio participará en este debate y ofrecerá herramientas para enfrentar los cambios.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Implementar formación continua con universidades y entidades especializadas, procurando certificación y acceso regional, en investigación, verificación, periodismo de datos, seguridad digital y uso responsable de IA.</li>
+                    <li class="program-bullet">Elaborar orientaciones sobre transparencia en el uso de IA, protección de fuentes, autoría, datos personales y supervisión humana.</li>
+                    <li class="program-bullet">Promover la participación de las y los trabajadores en los procesos de incorporación tecnológica.</li>
+                    <li class="program-bullet">Impulsar la alfabetización mediática para reconocer la desinformación y comprender el trabajo periodístico.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 09 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-9" id="programa-trigger-9">
+                <span class="program-number" aria-hidden="true">09</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Periodismo comprometido con los territorios y la justicia ambiental</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-9" role="region" aria-labelledby="programa-trigger-9" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Establecer una línea permanente de formación en periodismo científico y ambiental.</li>
+                    <li class="program-bullet">Articular redes entre periodistas, instituciones científicas, universidades y comunidades, con proyectos colaborativos sobre cambio climático, biodiversidad, contaminación y conflictos socioambientales.</li>
+                    <li class="program-bullet">Incorporar criterios de seguridad para las coberturas en territorios expuestos a amenazas.</li>
+                    <li class="program-bullet">Preservar y difundir el legado periodístico y ambiental de Patricio Segura Ortiz.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eje 10 -->
+          <article class="program-item overflow-hidden rounded-2xl border border-azul/10 bg-white transition-colors duration-300 hover:border-azul/25" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-azul/15 sm:px-6" aria-expanded="false" aria-controls="programa-panel-10" id="programa-trigger-10">
+                <span class="program-number" aria-hidden="true">10</span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-azul-deep transition-colors duration-200 group-hover:text-azul sm:text-base">Memoria, derechos humanos y democracia</span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-azul/15 bg-azul-mist text-azul" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-10" role="region" aria-labelledby="programa-trigger-10" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-slate-100 pt-5 sm:ml-14">
+                  <p class="text-sm leading-7 text-slate-600 sm:text-[0.95rem]">
+                    Nuestra historia nos exige una voz gremial autónoma y firme en defensa de la libertad, la verdad, la dignidad humana y la democracia.
+                  </p>
+                  <p class="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.17em] text-azul">Nos comprometemos a:</p>
+                  <ul class="mt-3 space-y-2.5">
+                    <li class="program-bullet">Preservar y difundir la memoria de periodistas perseguidos, víctimas de violencia y defensores de la libertad de expresión.</li>
+                    <li class="program-bullet">Fortalecer la colaboración con organizaciones de derechos humanos y defensoras de la libertad de prensa.</li>
+                    <li class="program-bullet">Promover debates y actividades ciudadanas sobre el valor social del periodismo frente al autoritarismo, los discursos de odio y la desinformación.</li>
+                    <li class="program-bullet">Defender el derecho a cuestionar a todos los poderes, sin subordinaciones ni censura.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hoja de ruta: sin número -->
+          <article class="program-item program-item--route overflow-hidden rounded-2xl border border-azul/20 bg-azul-deep text-white transition-colors duration-300 hover:border-azul-light/60" data-accordion>
+            <h3>
+              <button type="button" class="program-trigger group flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white/20 sm:px-6" aria-expanded="false" aria-controls="programa-panel-11" id="programa-trigger-11">
+                <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-azul-light text-azul-deep" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-check"></use></svg>
+                </span>
+                <span class="min-w-0 flex-1 pt-1 text-[0.95rem] font-semibold leading-6 text-white transition-colors duration-200 group-hover:text-azul-light sm:text-base">
+                  Cómo pondremos en marcha este programa
+                  <span class="mt-2 block text-[0.6rem] font-bold uppercase tracking-[0.17em] text-azul-light/80 sm:mt-1 sm:inline sm:pl-2">Hoja de ruta</span>
+                </span>
+                <span class="program-icon mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-plus"></use></svg>
+                </span>
+              </button>
+            </h3>
+            <div class="program-panel" id="programa-panel-11" role="region" aria-labelledby="programa-trigger-11" aria-hidden="true">
+              <div class="px-5 pb-6 sm:px-6 sm:pb-7">
+                <div class="border-t border-white/15 pt-5 sm:ml-14">
+                  <div class="space-y-4 text-sm leading-7 text-white/75 sm:text-[0.95rem]">
+                    <p>
+                      En los primeros cien días, acordaremos prioridades con los consejos regionales, conformaremos equipos e iniciaremos el diagnóstico institucional y laboral. Presentaremos un plan con calendario, recursos y primeras acciones de protección y acompañamiento.
+                    </p>
+                    <p>
+                      En 2027, priorizaremos el piloto regional del protocolo de protección, la formación, los encuentros macrozonales, la renovación de convenios y servicios y las instancias de actualización ética e intercultural.
+                    </p>
+                    <p>
+                      En 2028, ampliaremos las iniciativas con resultados, evaluaremos el desarrollo organizacional y presentaremos un balance de compromisos al XXI Congreso Nacional.
+                    </p>
+                    <p>
+                      Cada línea tendrá responsables e indicadores, distinguiendo las acciones propias del Colegio de aquellas que requieren acuerdos institucionales o cambios legislativos. Su ejecución respetará las atribuciones y un presupuesto conocido por las instancias correspondientes.
+                    </p>
+                    <p class="border-l-2 border-azul-light pl-4 font-semibold text-white">
+                      Convocamos a las y los periodistas de Chile a construir un Colegio que escuche, organice y actúe, reuniendo la experiencia de sus generaciones y la fuerza de sus territorios.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOQUE 3 · CANDIDATURAS
+    ====================================================== -->
+    <section id="candidatos" class="section-anchor relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28" aria-labelledby="candidatos-title">
+      <div class="pointer-events-none absolute -left-32 top-40 h-96 w-96 rounded-full bg-azul-light/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado de la sección -->
+        <div class="reveal flex flex-col gap-7 border-b border-azul/10 pb-10 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="section-kicker">Las personas</p>
+            <h2 id="candidatos-title" class="mt-4 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.045em] text-azul-deep sm:text-4xl lg:text-[2.9rem]">
+              Una lista, muchas voces.
+            </h2>
+            <p class="mt-4 max-w-xl text-[0.95rem] leading-7 text-slate-600">
+              Periodistas de distintos territorios y trayectorias que comparten un propósito: un Colegio que defienda el periodismo y acompañe a quienes lo ejercen.
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-4">
+            <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-azul text-lg font-bold text-white shadow-lg shadow-azul/20">11</span>
+            <div class="text-xs leading-5 text-slate-500">
+              <span class="block font-bold uppercase tracking-[0.14em] text-azul">Candidaturas</span>
+              <span class="block">Presidencia y consejerías nacionales</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="reveal mt-6 flex items-center gap-2 text-xs font-semibold text-azul">
+          <svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-plus"></use></svg>
+          Haz clic en cada afiche para leer la presentación de la candidatura.
+        </p>
+
+        <!-- Tarjetas de candidaturas -->
+        <div class="mt-8 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-11">
+
+          <!-- 01 · Ricardo Morales · Presidencia nacional -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Ricardo Morales" data-role="Presidencia nacional" data-image="img/optimized/001-ricardo-morales.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Ricardo Morales, Presidencia nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/001-ricardo-morales.webp" alt="Ricardo Morales, candidato a la Presidencia nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">01</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Ricardo Morales</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Presidencia nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 02 · Rocío Alorda -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Rocío Alorda" data-role="Consejera nacional" data-image="img/optimized/002-rocio-alorda.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Rocío Alorda, Consejera nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/002-rocio-alorda.webp" alt="Rocío Alorda, candidata a Consejera nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">02</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Rocío Alorda</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejera nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 03 · Danilo Ahumada -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Danilo Ahumada" data-role="Consejero nacional" data-image="img/optimized/003-danilo-ahumada.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Danilo Ahumada, Consejero nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/003-danilo-ahumada.webp" alt="Danilo Ahumada, candidato a Consejero nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">03</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Danilo Ahumada</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejero nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 04 · Elías Barticevic -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Elías Barticevic" data-role="Consejero nacional" data-image="img/optimized/004-elias-barticevic.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Elías Barticevic, Consejero nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/004-elias-barticevic.webp" alt="Elías Barticevic, candidato a Consejero nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">04</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Elías Barticevic</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejero nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 05 · Lorena Escobar -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Lorena Escobar" data-role="Consejera nacional" data-image="img/optimized/005-lorena-escobar.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Lorena Escobar, Consejera nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/005-lorena-escobar.webp" alt="Lorena Escobar, candidata a Consejera nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">05</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Lorena Escobar</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejera nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 06 · Claudia Fuentes -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Claudia Fuentes" data-role="Consejera nacional" data-image="img/optimized/006-claudia-fuentes.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Claudia Fuentes, Consejera nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/006-claudia-fuentes.webp" alt="Claudia Fuentes, candidata a Consejera nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">06</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Claudia Fuentes</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejera nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 07 · Pamela Hidalgo -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Pamela Hidalgo" data-role="Consejera nacional" data-image="img/optimized/007-pamela-hidalgo.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Pamela Hidalgo, Consejera nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/007-pamela-hidalgo.webp" alt="Pamela Hidalgo, candidata a Consejera nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">07</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Pamela Hidalgo</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejera nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 08 · Jaqueline Moraga -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Jaqueline Moraga" data-role="Consejera nacional" data-image="img/optimized/008-jaqueline-moraga.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Jaqueline Moraga, Consejera nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/008-jaqueline-moraga.webp" alt="Jaqueline Moraga, candidata a Consejera nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">08</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Jaqueline Moraga</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejera nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 09 · David Ortiz -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="David Ortiz" data-role="Consejero nacional" data-image="img/optimized/009-david-ortiz.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de David Ortiz, Consejero nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/009-david-ortiz.webp" alt="David Ortiz, candidato a Consejero nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">09</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">David Ortiz</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejero nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 10 · Carlos Valverde -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Carlos Valverde" data-role="Consejero nacional" data-image="img/optimized/010-carlos-valverde.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Carlos Valverde, Consejero nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/010-carlos-valverde.webp" alt="Carlos Valverde, candidato a Consejero nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">10</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Carlos Valverde</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejero nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+
+          <!-- 11 · Sergio Reyes -->
+          <article class="reveal">
+            <button type="button" class="candidate-card group block w-full rounded-[1.7rem] text-left transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none" data-candidate data-name="Sergio Reyes" data-role="Consejero nacional" data-image="img/optimized/011-sergio-reyes.webp" aria-haspopup="dialog" aria-controls="candidate-modal" aria-label="Ver presentación de Sergio Reyes, Consejero nacional">
+              <span class="block relative overflow-hidden rounded-[1.55rem] border border-white bg-white shadow-card transition-shadow duration-500 group-hover:shadow-card-hover group-focus-visible:ring-4 group-focus-visible:ring-azul/20">
+                <img src="img/optimized/011-sergio-reyes.webp" alt="Sergio Reyes, candidato a Consejero nacional" width="900" height="1125" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                <span class="absolute left-3.5 top-3.5 inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-white/95 px-2.5 text-[0.64rem] font-bold tracking-[0.16em] text-azul shadow-sm backdrop-blur" aria-hidden="true">11</span>
+                <span class="absolute inset-0 flex items-center justify-center bg-azul-deep/0 p-6 transition-colors duration-300 group-hover:bg-azul-deep/25 group-focus-visible:bg-azul-deep/25">
+                  <span class="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-azul opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">Ver presentación</span>
+                </span>
+              </span>
+              <span class="mt-3.5 flex items-center justify-between gap-4 px-1">
+                <span class="block min-w-0">
+                  <span class="block truncate text-[0.95rem] font-bold text-azul-deep">Sergio Reyes</span>
+                  <span class="block mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.15em] text-slate-500">Consejero nacional</span>
+                </span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul transition-all duration-300 group-hover:bg-azul group-hover:text-white" aria-hidden="true">
+                  <svg class="h-4 w-4"><use href="#icon-arrow-up-right"></use></svg>
+                </span>
+              </span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOQUE 4 · CONTACTO
+    ====================================================== -->
+    <section id="contacto" class="section-anchor relative overflow-hidden bg-azul-deep py-20 text-white sm:py-24 lg:py-28" aria-labelledby="contacto-title">
+      <!-- Decoración del bloque -->
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute -right-24 -top-24 h-[30rem] w-[30rem] rounded-full bg-azul/30 blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-azul-light/10 blur-3xl"></div>
+        <div class="contact-grid absolute inset-0 opacity-30"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-14 lg:px-8">
+        <!-- Información -->
+        <div class="reveal lg:col-span-5 lg:sticky lg:top-28">
+          <p class="section-kicker section-kicker--light">Conversemos</p>
+          <h2 id="contacto-title" class="mt-4 max-w-lg text-balance text-3xl font-bold leading-[1.08] tracking-[-0.045em] text-white sm:text-4xl lg:text-[2.85rem]">
+            Tu voz también construye este Colegio.
+          </h2>
+          <p class="mt-5 max-w-md text-[0.95rem] leading-7 text-white/65">
+            Escríbenos para compartir una idea, sumarte a la campaña o conocer más sobre nuestras propuestas. Cada experiencia suma.
+          </p>
+
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-azul-light/15 text-azul-light">
+                <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+              <span class="text-sm leading-6 text-white/80">Un Colegio que defiende la libertad de prensa y el derecho a la información.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-azul-light/15 text-azul-light">
+                <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+              <span class="text-sm leading-6 text-white/80">Trabajo digno, desarrollo profesional y acompañamiento en cada etapa.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-azul-light/15 text-azul-light">
+                <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+              <span class="text-sm leading-6 text-white/80">Más pluralismo, descentralización y presencia en todos los territorios.</span>
+            </li>
+          </ul>
+
+          <div class="mt-10 inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white">
+              <img src="img/optimized/logo-mark.webp" alt="" width="480" height="204" class="h-4 w-auto" aria-hidden="true">
+            </span>
+            <div class="text-xs leading-5">
+              <p class="font-semibold text-white">Un colegio, muchas voces.</p>
+              <p class="text-white/50">Campaña al Colegio de Periodistas de Chile</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="reveal lg:col-span-7">
+          <form id="contact-form" class="rounded-[1.8rem] bg-white p-6 text-azul-deep shadow-2xl shadow-black/20 sm:p-8 lg:p-10" novalidate>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-bold tracking-[-0.03em] text-azul-deep sm:text-2xl">Envíanos un mensaje</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-500">Completa el formulario y nos pondremos en contacto contigo.</p>
+              </div>
+              <span class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-azul-mist text-azul sm:inline-flex" aria-hidden="true">
+                <svg class="h-5 w-5"><use href="#icon-arrow-up-right"></use></svg>
+              </span>
+            </div>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+              <!-- Nombre -->
+              <div class="sm:col-span-1">
+                <label for="name" class="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-azul-dark">Nombre</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Tu nombre completo"
+                  class="form-input"
+                  aria-describedby="name-error"
+                  required
+                >
+                <p id="name-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Correo -->
+              <div class="sm:col-span-1">
+                <label for="email" class="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-azul-dark">Correo electrónico</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="tucorreo@ejemplo.cl"
+                  class="form-input"
+                  aria-describedby="email-error"
+                  required
+                >
+                <p id="email-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Mensaje -->
+              <div class="sm:col-span-2">
+                <label for="message" class="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-azul-dark">Mensaje</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Cuéntanos qué te gustaría compartir…"
+                  class="form-input resize-y"
+                  aria-describedby="message-error"
+                  required
+                ></textarea>
+                <p id="message-error" class="field-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-azul px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(31,90,156,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-azul-dark hover:shadow-[0_20px_38px_-14px_rgba(31,90,156,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/25 active:translate-y-0">
+                Enviar mensaje
+                <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+              <p class="text-xs leading-5 text-slate-500 sm:max-w-[15rem] sm:text-right">Tus datos se usarán únicamente para responder tu mensaje.</p>
+            </div>
+
+            <!-- Confirmación accesible -->
+            <div id="form-status" class="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800" role="status" aria-live="polite" tabindex="-1" hidden>
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white" aria-hidden="true">
+                <svg class="h-3 w-3"><use href="#icon-check"></use></svg>
+              </span>
+              <p id="form-status-text"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="bg-[#08233d] text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-md">
+          <div class="inline-flex rounded-2xl bg-white px-4 py-3">
+            <img src="img/optimized/logo-trim.webp" alt="Un Colegio, Muchas Voces" width="900" height="507" class="h-10 w-auto">
+          </div>
+          <p class="mt-5 text-sm leading-6 text-white/55">
+            Una lista de periodistas comprometidos con la libertad de prensa, el trabajo digno y un Colegio presente en cada territorio.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-8 sm:flex-row sm:gap-16">
+          <div>
+            <p class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-azul-light">Explorar</p>
+            <nav class="mt-4 flex flex-col gap-3 text-sm text-white/65" aria-label="Navegación del pie de página">
+              <a href="#programa" class="transition-colors hover:text-white">Programa</a>
+              <a href="#candidatos" class="transition-colors hover:text-white">Candidaturas</a>
+              <a href="#contacto" class="transition-colors hover:text-white">Contacto</a>
+            </nav>
+          </div>
+
+          <div>
+            <p class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-azul-light">Nuestra convicción</p>
+            <p class="mt-4 max-w-xs text-sm leading-6 text-white/65">
+              Un Colegio que escuche, organice y actúe, reuniendo la experiencia de sus generaciones y la fuerza de sus territorios.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="current-year">2026</span> Un Colegio, Muchas Voces. Campaña al Colegio de Periodistas de Chile.</p>
+        <a href="#inicio" class="group inline-flex items-center gap-2 text-white/55 transition-colors hover:text-white">
+          Volver arriba
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
+            <svg class="h-3 w-3 -rotate-90"><use href="#icon-arrow-right"></use></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       MODAL ACCESIBLE · PRESENTACIÓN DE CANDIDATURAS
+  ====================================================== -->
+  <div id="candidate-modal" class="candidate-modal fixed inset-0 z-[100] items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-candidate-name" aria-describedby="candidate-description" aria-hidden="true">
+    <div class="candidate-modal__backdrop absolute inset-0 bg-azul-deep/85 backdrop-blur-md" data-modal-close></div>
+
+    <div class="candidate-modal__panel relative z-10 grid max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-[1.75rem] bg-white shadow-2xl md:grid-cols-[0.82fr_1.18fr]">
+      <!-- Imagen lateral -->
+      <div class="hidden bg-azul-mist p-5 md:flex md:items-center">
+        <img id="modal-image" src="img/optimized/001-ricardo-morales.webp" alt="" width="900" height="1125" class="max-h-[78vh] w-full rounded-2xl object-contain">
+      </div>
+
+      <!-- Contenido -->
+      <div class="relative p-6 sm:p-8 lg:p-10">
+        <button type="button" class="modal-close absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-azul/10 bg-white text-azul transition-all duration-200 hover:rotate-90 hover:bg-azul-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul/30" data-modal-close aria-label="Cerrar presentación">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+
+        <span id="modal-candidate-role" class="inline-flex rounded-full bg-azul-mist px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.15em] text-azul">Presidencia nacional</span>
+
+        <h2 id="modal-candidate-name" class="mt-4 pr-10 text-2xl font-bold tracking-[-0.04em] text-azul-deep sm:text-3xl">Ricardo Morales</h2>
+        <p class="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Presentación de candidatura</p>
+
+        <div class="my-6 h-px bg-slate-100"></div>
+
+        <div id="candidate-description" class="space-y-4 text-sm leading-7 text-slate-600">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.</p>
+          <p>Maecenas sed diam eget risus varius blandit sit amet non magna. Vestibulum id ligula porta felis euismod semper. Aenean lacinia bibendum nulla sed consectetur. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.</p>
+          <p>Curabitur blandit tempus porttitor. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam porta sem malesuada magna mollis euismod.</p>
+        </div>
+
+        <button type="button" class="mt-8 inline-flex items-center gap-2 rounded-full border border-azul/15 px-5 py-2.5 text-xs font-semibold text-azul transition-colors duration-200 hover:bg-azul hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul/15" data-modal-close>
+          Cerrar presentación
+          <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
